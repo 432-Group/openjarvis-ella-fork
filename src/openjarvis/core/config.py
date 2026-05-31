@@ -33,7 +33,21 @@ except ModuleNotFoundError:
 # Hardware dataclasses
 # ---------------------------------------------------------------------------
 
-DEFAULT_CONFIG_DIR = Path.home() / ".openjarvis"
+def _default_config_dir() -> Path:
+    """Resolve OpenJarvis home directory.
+
+    Sab / Ella safety note:
+    OPENJARVIS_HOME must be respected during evaluation so runtime data,
+    traces, memory, credentials, connectors, and config can be isolated from
+    the user's real ~/.openjarvis directory.
+    """
+    override = os.environ.get("OPENJARVIS_HOME", "")
+    if override:
+        return Path(override).expanduser().resolve()
+    return Path.home() / ".openjarvis"
+
+
+DEFAULT_CONFIG_DIR = _default_config_dir()
 DEFAULT_CONFIG_PATH = DEFAULT_CONFIG_DIR / "config.toml"
 
 

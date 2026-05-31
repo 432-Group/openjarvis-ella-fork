@@ -1,0 +1,43 @@
+# OpenJarvis sandbox config for Sab Command Centre by Ella evaluation.
+# Do not use production credentials.
+# Do not connect real business systems.
+
+[engine]
+default = "ollama"
+
+[engine.ollama]
+host = "http://localhost:11434"
+
+[intelligence]
+default_model = "qwen3:0.6b"
+provider = ""
+
+[agent]
+default_agent = "simple"
+max_turns = 3
+tools = []
+
+[tools]
+enabled = []
+
+[memory]
+default_backend = "sqlite"
+db_path = "~/Projects/sje-command-centre-sandbox/openjarvis-home/memory.db"
+
+[telemetry]
+enabled = false
+db_path = "~/Projects/sje-command-centre-sandbox/openjarvis-home/telemetry.db"
+
+[traces]
+enabled = false
+db_path = "~/Projects/sje-command-centre-sandbox/openjarvis-home/traces.db"
+
+[server]
+host = "127.0.0.1"
+port = 8765
+
+[security]
+enabled = true
+
+[updates]
+auto_update = false
